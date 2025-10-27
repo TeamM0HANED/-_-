@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علّمني ديني - موقع تعليمي أزهري</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <span class="logo-icon">🕌</span>
+                    <div class="logo-text">
+                        <h1>علّمني ديني</h1>
+                        <p class="school-name">مدرسة الأزهر النموذجية</p>
+                    </div>
+                </div>
+                <button class="dark-mode-toggle" id="darkModeToggle">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" data-section="home" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#" data-section="quran" class="nav-link">📖 القرآن الكريم</a></li>
+                <li><a href="#" data-section="fiqh" class="nav-link">⚖️ الفقه</a></li>
+                <li><a href="#" data-section="hadith" class="nav-link">📚 الحديث الشريف</a></li>
+                <li><a href="#" data-section="tawheed" class="nav-link">✨ التوحيد</a></li>
+                <li><a href="#" data-section="about" class="nav-link">ℹ️ عن الموقع</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="welcome-card">
+                    <h2>مرحبًا بك في منصة التعلم الإسلامية</h2>
+                    <p>اختبر معلوماتك في المواد الدينية واختبر فهمك للقرآن والفقه والحديث والتوحيد</p>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number" id="lastScore">--</div>
+                            <div class="stat-label">آخر نتيجة</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="attemptCount">0</div>
+                            <div class="stat-label">عدد المحاولات</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subjects-grid">
+                    <div class="subject-card" data-subject="quran">
+                        <div class="subject-icon">📖</div>
+                        <h3>القرآن الكريم</h3>
+                        <p>اختبر معلوماتك عن آيات وسور القرآن الكريم</p>
+                        <button class="btn btn-primary">ابدأ الآن</button>
+                    </div>
+
+                    <div class="subject-card" data-subject="fiqh">
+                        <div class="subject-icon">⚖️</div>
+                        <h3>الفقه</h3>
+                        <p>تعرف على أحكام الفقه الإسلامي وأصوله</p>
+                        <button class="btn btn-primary">ابدأ الآن</button>
+                    </div>
+
+                    <div class="subject-card" data-subject="hadith">
+                        <div class="subject-icon">📚</div>
+                        <h3>الحديث الشريف</h3>
+                        <p>تدرب على أحاديث الرسول صلى الله عليه وسلم</p>
+                        <button class="btn btn-primary">ابدأ الآن</button>
+                    </div>
+
+                    <div class="subject-card" data-subject="tawheed">
+                        <div class="subject-icon">✨</div>
+                        <h3>التوحيد</h3>
+                        <p>فهم عميق لعقيدة التوحيد الصحيحة</p>
+                        <button class="btn btn-primary">ابدأ الآن</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Section -->
+            <section id="quiz" class="section">
+                <div class="quiz-header">
+                    <h2 id="quizTitle">الاختبار</h2>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text"><span id="currentQuestion">1</span> من <span id="totalQuestions">10</span></p>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="question-card">
+                        <h3 id="questionText">جاري تحميل الأسئلة...</h3>
+                        <div class="options-container" id="optionsContainer">
+                            <!-- Options will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="quiz-controls">
+                        <button class="btn btn-secondary" id="prevBtn" style="display:none;">السابق</button>
+                        <button class="btn btn-primary" id="nextBtn">التالي</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results" class="section">
+                <div class="results-card">
+                    <div class="result-score">
+                        <div class="score-circle">
+                            <div class="score-number" id="scorePercentage">0%</div>
+                        </div>
+                    </div>
+
+                    <h2 id="resultMessage">رائع!</h2>
+                    <p id="resultDescription">لقد أجبت بشكل صحيح على معظم الأسئلة</p>
+
+                    <div class="result-stats">
+                        <div class="result-stat">
+                            <span class="stat-label">الإجابات الصحيحة</span>
+                            <span class="stat-value" id="correctCount">0</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="stat-label">الإجابات الخاطئة</span>
+                            <span class="stat-value" id="wrongCount">0</span>
+                        </div>
+                    </div>
+
+                    <div class="review-section" id="reviewSection">
+                        <!-- Review items will be inserted here -->
+                    </div>
+
+                    <div class="result-controls">
+                        <button class="btn btn-primary" id="retryBtn">إعادة الاختبار</button>
+                        <button class="btn btn-secondary" id="homeBtn">العودة للرئيسية</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="section">
+                <div class="about-container">
+                    <div class="about-card">
+                        <h2>عن موقع علّمني ديني</h2>
+                        <p>
+                            موقع تعليمي متخصص في المواد الدينية لطلاب المدارس الأزهرية، يهدف إلى:
+                        </p>
+                        <ul class="about-list">
+                            <li>📚 تعزيز المعرفة الدينية بطريقة تفاعلية وممتعة</li>
+                            <li>✅ قياس فهم الطلاب للمواد الدينية الأساسية</li>
+                            <li>🎯 توفير تقييم فوري مع تصحيح الإجابات</li>
+                            <li>📈 تتبع التقدم والنتائج على مدار الزمن</li>
+                            <li>🌐 توفير واجهة سهلة الاستخدام ومتجاوبة</li>
+                        </ul>
+
+                        <h3 style="margin-top: 2rem;">المواد المتاحة</h3>
+                        <div class="about-subjects">
+                            <div class="about-subject">
+                                <span class="icon">📖</span>
+                                <h4>القرآن الكريم</h4>
+                                <p>أسئلة عن السور والآيات والمعاني</p>
+                            </div>
+                            <div class="about-subject">
+                                <span class="icon">⚖️</span>
+                                <h4>الفقه</h4>
+                                <p>أحكام فقهية من المذاهب المختلفة</p>
+                            </div>
+                            <div class="about-subject">
+                                <span class="icon">📚</span>
+                                <h4>الحديث الشريف</h4>
+                                <p>أحاديث صحيحة وتطبيقاتها العملية</p>
+                            </div>
+                            <div class="about-subject">
+                                <span class="icon">✨</span>
+                                <h4>التوحيد</h4>
+                                <p>العقيدة الإسلامية الصحيحة</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 موقع علّمني ديني - جميع الحقوق محفوظة | مدرسة الأزهر النموذجية</p>
+            <p class="footer-quote">🌙 "إن الله يرفع الذين آمنوا والذين أوتوا العلم درجات"</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
